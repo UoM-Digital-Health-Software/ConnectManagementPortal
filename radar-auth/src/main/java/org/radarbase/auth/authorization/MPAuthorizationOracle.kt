@@ -205,7 +205,8 @@ class MPAuthorizationOracle(
                 .excludeEntities(
                     Permission.Entity.AUDIT,
                     Permission.Entity.AUTHORITY,
-                    Permission.Entity.MEASUREMENT
+                    Permission.Entity.MEASUREMENT,
+                    Permission.Entity.USER
                 )
 
             // for all authorities except for SYS_ADMIN, the authority is scoped to a project, which
@@ -215,7 +216,7 @@ class MPAuthorizationOracle(
             // This can be done by uploading data through the web application.
             rolePermissions[RoleAuthority.PROJECT_ADMIN] = Permission.values().asSequence()
                 .exclude(Permission.PROJECT_CREATE)
-                .excludeEntities(Permission.Entity.AUDIT, Permission.Entity.AUTHORITY)
+                .excludeEntities(Permission.Entity.AUDIT, Permission.Entity.AUTHORITY, Permission.Entity.USER)
                 .limitEntityOperations(Permission.Entity.ORGANIZATION, Permission.Operation.READ)
 
             /* Project Owner */
